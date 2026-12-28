@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ car.name }} | SwiftRide KE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #171717;
+}
+
+header {
+    background: #101010;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+header strong {
+    color: #d4af37;
+    font-size: 23px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.car-image {
+    background: #eee;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 430px;
+    object-fit: contain;
+}
+
+.details {
+    padding: 35px;
+}
+
+.category {
+    color: #a78316;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 27px;
+    font-weight: bold;
+    color: #a78316;
+    margin: 20px 0;
+}
+
+.details p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.book {
+    display: block;
+    background: #d4af37;
+    color: #111;
+    text-align: center;
+    padding: 16px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #555;
+    text-decoration: none;
+}
+
+@media(max-width: 700px) {
+    .car-card {
+        grid-template-columns: 1fr;
+    }
+
+    .car-image {
+        min-height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong>SWIFTRIDE KE</strong>
+    <a href="/">Back to Home</a>
+</header>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to our fleet</a>
+
+    <div class="car-card">
+
+        <div class="car-image">
+            <img src="{{ url_for('static', filename='images/' + car.image) }}"
+                 alt="{{ car.name }}">
+        </div>
+
+        <div class="details">
+            <div class="category">{{ car.category }}</div>
+
+            <h1>{{ car.name }}</h1>
+
+            <p>
+                Enjoy your journey with SwiftRide KE.
+                Contact our team to confirm availability
+                and arrange your booking.
+            </p>
+
+            <div class="price">
+                KSh {{ "{:,}".format(car.price) }} / day
+            </div>
+<div style="margin-top:25px;padding:20px;background:#f8f6ef;border-radius:8px;">
+    <h3 style="margin-bottom:15px;">Vehicle Specifications</h3>
+
+    <p><strong>Transmission:</strong> Confirm on enquiry</p>
+    <p><strong>Fuel Type:</strong> Confirm on enquiry</p>
+    <p><strong>Seating Capacity:</strong> Confirm on enquiry</p>
+    <p><strong>Luggage Space:</strong> Confirm on enquiry</p>
+    <p><strong>Air Conditioning:</strong> Confirm on enquiry</p>
+
+    <small style="color:#777;">Specifications vary by vehicle. Please confirm before booking.</small>
+</div>
+            <a class="book"
+               href="https://wa.me/{{ whatsapp }}?text=Hello%20SwiftRide%20KE,%20I%20want%20to%20book%20the%20{{ car.name|urlencode }}">
+                Book This Vehicle on WhatsApp
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftRide KE | Premium Car Hire in Kenya</title>
+
+<style>
+:root {
+    --gold: #d4af37;
+    --black: #101010;
+    --white: #ffffff;
+    --grey: #a7a7a7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    color: #171717;
+}
+
+header {
+    background: var(--black);
+    color: white;
+    min-height: 85px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo img {
+    width: 145px;
+    height: 58px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-button, .gold-button {
+    background: var(--gold);
+    color: #111;
+    padding: 13px 21px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.35)),
+    url("{{ url_for('static', filename='images/harrier.jpg') }}") center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.outline-button {
+    color: white;
+    border: 1px solid white;
+    padding: 13px 21px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.	 {
+    background: white;
+    padding: 28px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.feature strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.feature span {
+    font-size: 13px;
+    color: #777;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading small {
+    color: #a78316;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: #777;
+    margin-top: 12px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    padding: 11px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 25px;
+}
+
+.car {
+    background: white;
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    transition: .25s;
+}
+
+.car:hover {
+    transform: translateY(-5px);
+}
+
+.car-image {
+    height: 210px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.car-details {
+    padding: 20px;
+}
+
+.car-details h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.category {
+    color: #777;
+    font-size: 13px;
+}
+
+.price {
+    color: #a78316;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 17px 0;
+}
+
+.book {
+    display: block;
+    text-align: center;
+    background: var(--black);
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.book:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.why {
+    background: #111;
+    color: white;
+}
+
+.why .section-heading h2 {
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.why-card {
+    border: 1px solid #333;
+    padding: 28px;
+    border-radius: 5px;
+}
+
+.why-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #bbb;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.contact {
+    text-align: center;
+    background: #f1eee5;
+}
+
+.contact h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #090909;
+    color: #aaa;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-wrap: wrap;
+        padding: 12px 5%;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 75px 7%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+.booking-search {
+    background: white;
+    max-width: 1100px;
+    margin: -35px auto 20px;
+    padding: 30px;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+
+.booking-heading {
+    margin-bottom: 20px;
+}
+
+.booking-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.booking-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.booking-search form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.booking-field label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.booking-field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.booking-search button {
+    padding: 14px 22px;
+    background: #d4af37;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width: 750px) {
+    .booking-search {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .booking-search form {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="#">
+        <img src="{{ url_for('static', filename='images/swiftride-logo.jpg') }}" alt="SwiftRide KE">
+    </a>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="nav-button" href="#fleet">Book a Car</a>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO SWIFTRIDE KE</div>
+
+        <h1>Find the right car for <span>every journey.</span></h1>
+
+        <p>
+            Experience convenient, reliable and affordable car hire.
+            From everyday drives to luxury experiences, we have a vehicle
+            ready for your next journey.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#fleet" class="gold-button">Explore Our Fleet</a>
+            <a href="https://wa.me/{{ whatsapp }}" class="outline-button">Talk to Us</a>
+        </div>
+    </div>
+</div>
+
+<section class="booking-search">
+    <div class="booking-heading">
+        <h2>Plan Your Journey</h2>
+        <p>Tell us what you need and we'll help you find the right car.</p>
+    </div>
+
+    <form onsubmit="searchBooking(event)">
+        <div class="booking-field">
+            <label>Pickup Location</label>
+            <input type="text" id="pickup" placeholder="e.g. Nakuru" required>
+        </div>
+
+        <div class="booking-field">
+            <label>Pickup Date</label>
+            <input type="date" id="pickupDate" required>
+        </div>
+
+        <div class="booking-field">
+            <label>Return Date</label>
+            <input type="date" id="returnDate" required>
+        </div>
+
+        <button type="submit">Find a Car</button>
+    </form>
+</section>
+<div class="features">
+    <div class="feature">
+        <strong>Wide Vehicle Selection</strong>
+        <span>Find a car that suits your journey.</span>
+    </div>
+
+    <div class="feature">
+        <strong>Convenient Booking</strong>
+        <span>Contact us directly on WhatsApp.</span>
+    </div>
+
+    <div class="feature">
+        <strong>Countrywide Delivery</strong>
+        <span>Vehicle delivery across Kenya.</span>
+    </div>
+</div>
+
+<section id="fleet">
+    <div class="section-heading">
+        <small>EXPLORE OUR VEHICLES</small>
+        <h2>Our Car Collection</h2>
+        <p>Choose from our range of vehicles at competitive daily rates.</p>
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterCars('All', this)">All Cars</button>
+        <button onclick="filterCars('Economy', this)">Economy</button>
+        <button onclick="filterCars('Sedan', this)">Sedan</button>
+        <button onclick="filterCars('SUV', this)">SUV</button>
+        <button onclick="filterCars('Luxury', this)">Luxury</button>
+        <button onclick="filterCars('Vans', this)">Vans</button>
+    </div>
+
+    <div class="car-grid">
+        {% for car in cars %}
+        <div class="car" data-category="{{ car.category }}">
+            <div class="car-image">
+                <img src="{{ url_for('static', filename='images/' + car.image) }}"
+                     alt="{{ car.name }}" loading="lazy">
+            </div>
+
+            <div class="car-details">
+                <h3>{{ car.name }}</h3>
+                <div class="category">{{ car.category }}</div>
+
+                <div class="price">
+                    KSh {{ "{:,}".format(car.price) }} <small>/ day</small>
+                </div>
+<a href="/car/{{ loop.index0 }}"
+   style="display:block;text-align:center;padding:12px;margin-bottom:10px;border:1px solid #d4af37;color:#111;text-decoration:none;border-radius:4px;font-weight:bold;">
+   View Details
+</a>
+                <a class="book"
+                   href="https://wa.me/{{ whatsapp }}?text=Hello%20SwiftRide%20KE,%20I%20would%20like%20to%20book%20the%20{{ car.name|urlencode }}">
+                    Book This Car
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="why" id="why">
+    <div class="section-heading">
+        <small>THE SWIFTRIDE DIFFERENCE</small>
+        <h2>Why Choose SwiftRide KE?</h2>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <h3>01. Variety</h3>
+            <p>From economical city cars to spacious SUVs and luxury vehicles.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>02. Convenience</h3>
+            <p>Easy booking through WhatsApp and convenient vehicle delivery.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>03. Flexibility</h3>
+            <p>Vehicle options for business trips, holidays, events and everyday travel.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Ready for your next journey?</h2>
+    <p>
+        Get in touch with SwiftRide KE today.<br>
+        Moi Avenue, Bazaar Plaza | Countrywide delivery.
+    </p>
+
+    <a class="gold-button" href="https://wa.me/{{ whatsapp }}">
+        Contact Us on WhatsApp
+    </a>
+</section>
+
+<footer>
+    <strong>SWIFTRIDE KE</strong><br>
+    Your Journey, Our Priority.<br>
+    Instagram: @swiftride.ke<br>
+    © 2026 SwiftRide KE. All Rights Reserved.
+</footer>
+
+<script>
+function searchBooking(event) {
+    event.preventDefault();
+
+    const pickup = document.getElementById("pickup").value;
+    const pickupDate = document.getElementById("pickupDate").value;
+    const returnDate = document.getElementById("returnDate").value;
+
+    if (returnDate <= pickupDate) {
+        alert("Return date must be after pickup date.");
+        return;
+    }
+
+    const message = `Hello SwiftRide KE! I would like to book a car.
+Pickup location: ${pickup}
+Pickup date: ${pickupDate}
+Return date: ${returnDate}`;
+
+    window.open(
+        "https://wa.me/{{ whatsapp }}?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+}
+function filterCars(category, button) {
+    const cars = document.querySelectorAll('.car');
+
+    cars.forEach(car => {
+        car.style.display =
+            category === 'All' || car.dataset.category === category
+            ? 'block'
+            : 'none';
+    });
+
+    document.querySelectorAll('.filters button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
