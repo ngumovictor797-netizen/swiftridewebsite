@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, Response
 
 app = Flask(__name__)
 
@@ -31,6 +31,22 @@ CARS = [
     {"name": "Toyota Hiace", "category": "Vans", "price": 8000, "image": "hiace.jpg"},
 ]
 
+@app.route("/sitemap.xml")
+def sitemap():
+    urls = ["https://swiftride-ke.onrender.com/"]
+
+    for i in range(len(CARS)):
+        urls.append(f"https://swiftride-ke.onrender.com/car/{i}")
+
+    xml = '<?xml version="1.0" encoding="UTF-8"?>'
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+
+    for url in urls:
+        xml += f"<url><loc>{url}</loc></url>"
+
+    xml += "</urlset>"
+
+    return Response(xml, mimetype="application/xml")
 @app.route("/")
 def home():
     return render_template(
